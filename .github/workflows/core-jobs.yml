@@ -1,0 +1,30 @@
+name: Parallel Core Jobs Example
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Running Lint Job..."
+      - run: echo "Lint Completed Successfully!"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Running Tests..."
+      - run: echo "All Tests Passed!"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Building Project..."
+      - run: echo "Build Completed!"
